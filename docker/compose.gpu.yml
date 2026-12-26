@@ -1,0 +1,34 @@
+# ==============================================================================
+# Overlay de Aceleração GPU NVIDIA (CUDA) — Ubuntu Linux (NVIDIA Container Toolkit)
+#
+# Uso:
+#   docker compose -f docker-compose.yml -f docker/compose.linux.yml -f docker/compose.gpu.yml up --build
+# ==============================================================================
+
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  bmo:
+    build:
+      args:
+        DEVICE_TYPE: cuda
+    image: bmo-showcase:cuda
+    environment:
+      - BMO_DEVICE=cuda
+      - BMO_LLM_MODEL=${BMO_LLM_MODEL:-qwen2.5:7b}
+      - BMO_STT_PROVIDER=${BMO_STT_PROVIDER:-transformers}
+      - BMO_STT_MODEL=${BMO_STT_MODEL:-freds0/distil-whisper-large-v3-ptbr}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

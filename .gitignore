@@ -1,0 +1,54 @@
+# Arquivos e diretórios de apoio local (não publicados)
+docs/
+tests/
+requirements/dev.txt
+
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Bytecode e caches locais do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.*_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+
+# Configuração gerada localmente por máquina
+config/config.yaml
+.env
+.env.*
+
+# Modelos baixados na instalação (mantém models/custom_models/)
+models/*
+!models/custom_models/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+
+# Áudios temporários e logs
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.log
+
+# Editores, IDEs e arquivos de sistema
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

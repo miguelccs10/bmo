@@ -1,0 +1,66 @@
+# Template de Configuração do BMO (execução local offline)
+# Copie para config/config.yaml para personalizar localmente (ou execute python config/setup_env.py).
+
+project:
+  name: BMO Showcase Edition
+  version: "5.2.0-showcase"
+  user_name: Amigo
+
+llm:
+  local:
+    base_url: http://localhost:11434
+    # 'auto' seleciona qwen2.5:7b quando há GPU NVIDIA ou qwen2.5:1.5b em CPU
+    model: auto
+    temperature: 0.7
+    timeout: 120
+    max_history_turns: 12
+    keep_alive: 10m
+
+stt:
+  local:
+    # 'auto' seleciona CUDA FP16 (Transformers PT-BR) em GPU NVIDIA ou faster-whisper INT8 em CPU
+    device: auto
+    provider: auto
+    model: auto
+    compute_type: auto
+    torch_dtype: auto
+    language: pt
+    beam_size: 2
+    initial_prompt: "Fala em português do Brasil com o assistente BMO."
+
+tts:
+  engine: piper
+  piper:
+    voice: pt_BR-faber-medium
+    speaker: null
+    length_scale: 0.85
+    in_memory: true
+
+wake_word:
+  model_path: models/custom_models/wake_word/ei_bmo.onnx
+  threshold: 0.3
+  preroll_chunks: 20
+  transition_chunks: 3
+  inference_framework: onnx
+
+recording:
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 1280
+  input_device_index: null
+  output_device_index: null
+  buffer_clear_duration_ms: 500
+  vad:
+    threshold: 0.45
+    min_speech_duration_ms: 64
+    min_silence_duration_ms: 650
+    max_recording_seconds: 30
+    speech_pad_ms: 300
+
+paths:
+  base_dir: .
+  custom_models: models/custom_models
+  models_dir: models
+
+ui:
+  console_faces: true

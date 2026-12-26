@@ -1,0 +1,22 @@
+# Dependências principais do BMO (execução local offline)
+# Instale via requirements/cpu.txt (CPU) ou requirements/gpu.txt (NVIDIA CUDA).
+
+# Processamento de Áudio, Wake-Word e VAD (ONNX Runtime)
+numpy<2.0.0
+packaging<25.0
+pyaudio>=0.2.14
+openwakeword==0.5.1
+onnxruntime>=1.17.0
+
+# Reconhecimento de Fala Offline (STT)
+faster-whisper>=1.0.0
+transformers>=4.44.0,<5.0.0
+accelerate>=0.30.0
+
+# Síntese de Voz Offline (TTS)
+piper-tts>=1.2.0
+
+# Comunicação Local (Ollama REST) e Configuração Tipada
+requests>=2.32.3
+pyyaml>=6.0.1
+pydantic>=2.0.0

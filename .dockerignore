@@ -1,0 +1,53 @@
+# Controle de versão
+.git
+.gitignore
+.dockerignore
+.github
+
+# Documentação, arquivos locais e configurações Compose do host
+docs/
+tests/
+requirements/dev.txt
+*.md
+LICENSE
+CITATION.cff
+docker-compose.yml
+docker/compose.*.yml
+
+# Scripts de instalação e gerenciamento do host
+scripts/
+
+# Ambientes virtuais e caches locais
+.venv/
+venv/
+env/
+.cache/
+.*_cache/
+**/__pycache__/
+**/*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Configurações locais do host
+config/config.yaml
+.env
+.env.*
+
+# Pesos locais do host (mantém models/custom_models/ para cópia na imagem)
+models/*
+!models/custom_models/
+
+# Áudios temporários, logs e IDEs
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.log
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Se você utilizar ou referenciar a arquitetura da BMO Showcase Edition em trabalhos acadêmicos ou técnicos, cite este software conforme abaixo."
+title: "BMO Showcase Edition: Arquitetura Enxuta e 100% Offline para Assistente Conversacional Local em Português"
+version: "5.2.0-showcase"
+date-released: 2026-12-21
+license: MIT
+type: software
+authors:
+  - name: "Miguel Costa (Desenvolvimento Pessoal & Acadêmico)"
+keywords:
+  - conversational-ai
+  - offline-voice-assistant
+  - speech-to-text
+  - local-llm
+  - text-to-speech
+  - onnx-runtime
+  - ubuntu-linux
+abstract: >-
+  Implementação demonstrativa e reproduzível de um assistente conversacional
+  por voz 100% offline para Ubuntu Linux (CPU e aceleração opcional NVIDIA CUDA),
+  integrando detecção de wake-word com endpointing acústico em memória,
+  detecção de atividade de voz via ONNX Runtime, reconhecimento de fala local,
+  gerenciamento conversacional sobre modelos de linguagem locais via Ollama
+  e síntese neural de fala em memória via Piper TTS.

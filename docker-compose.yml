@@ -1,0 +1,55 @@
+# Docker Compose Base do BMO (Ubuntu Linux, execução offline)
+#
+# Uso diário:
+#   ./scripts/start-bmo.sh
+# Primeiro build / atualização:
+#   ./scripts/start-bmo.sh --build
+
+name: bmo-showcase
+
+services:
+  ollama:
+    # Versão compatível tanto com drivers Ubuntu LTS >= 530/535 (CUDA 12.1/12.2) quanto >= 550
+    image: ${OLLAMA_IMAGE:-ollama/ollama:0.12.11}
+    container_name: bmo-showcase-ollama
+    restart: unless-stopped
+    attach: false
+    environment:
+      - OLLAMA_KEEP_ALIVE=10m
+    volumes:
+      - bmo_showcase_ollama_data:/root/.ollama
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  bmo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        DEVICE_TYPE: ${BMO_DEVICE_TYPE:-cpu}
+    image: bmo-showcase:${BMO_DEVICE_TYPE:-cpu}
+    container_name: bmo-showcase
+    depends_on:
+      - ollama
+    stdin_open: true
+    tty: true
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+      - BMO_AUTO_PULL_MODEL=${BMO_AUTO_PULL_MODEL:-true}
+      - BMO_DEVICE=${BMO_DEVICE:-auto}
+      - BMO_LLM_MODEL=${BMO_LLM_MODEL:-}
+      - BMO_STT_PROVIDER=${BMO_STT_PROVIDER:-}
+      - BMO_STT_MODEL=${BMO_STT_MODEL:-}
+      - BMO_USER_NAME=${BMO_USER_NAME:-Amigo}
+      - BMO_WAKE_WORD_MODEL=${BMO_WAKE_WORD_MODEL:-models/custom_models/wake_word/ei_bmo.onnx}
+      - BMO_INPUT_DEVICE_INDEX=${BMO_INPUT_DEVICE_INDEX:-}
+      - BMO_OUTPUT_DEVICE_INDEX=${BMO_OUTPUT_DEVICE_INDEX:-}
+    volumes:
+      - bmo_showcase_hf_cache:/root/.cache/huggingface
+
+volumes:
+  bmo_showcase_ollama_data:
+  bmo_showcase_hf_cache:
